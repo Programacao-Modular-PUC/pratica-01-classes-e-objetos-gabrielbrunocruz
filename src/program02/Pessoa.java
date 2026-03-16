@@ -1,5 +1,7 @@
 package program02;
 
+import java.util.Calendar;
+
 public class Pessoa {
 	private String nome;
 	private String sobrenome;
@@ -7,13 +9,15 @@ public class Pessoa {
 	private double altura;
 	private double peso;
 	private double imc;
+	private Data data_nascimento;
 	
-	public Pessoa(String nome, String sobrenome, int idade, double altura, double peso) {
+	public Pessoa(String nome, String sobrenome, int idade, double altura, double peso, Data data) {
 		this.nome = nome;
 		this.sobrenome = sobrenome;
 		this.idade = idade;
 		this.altura = altura;
 		this.peso = peso;
+		data_nascimento = data;
 	}
 	
 	public String getNome() {
@@ -79,6 +83,12 @@ public class Pessoa {
 		else {
 			return "obesidade de grau 3";
 		}
+	}
+	public int calculaIdade() {
+		Calendar c = Calendar.getInstance();
+		int ano = c.get(Calendar.YEAR);
+		int idade = (int)ano-data_nascimento.getAno();
+		return idade;
 	}
 	
 

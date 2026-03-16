@@ -6,6 +6,9 @@ public class Principal {
 
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
+		
+		Pessoa[]vet = new Pessoa[10];
+		
 		System.out.println("Digite seu nome: ");
 		String nome = sc.nextLine();
 		
@@ -21,7 +24,19 @@ public class Principal {
 		System.out.println("Digite seu peso: ");
 		double peso = sc.nextDouble();
 		
-		Pessoa p = new Pessoa(nome,sobrenome,idade,altura,peso);
+		System.out.println("Digite sua data de nascimento: ");
+		System.out.println("Dia: ");
+		int dia = sc.nextInt();
+		
+		System.out.println("Mes: ");
+		int mes = sc.nextInt();
+		
+		System.out.println("Ano: ");
+		int ano = sc.nextInt();
+		
+		Data data = new Data(dia,mes,ano);
+		
+		Pessoa p = new Pessoa(nome,sobrenome,idade,altura,peso,data);
 		
 		double imc = p.calculaImc();
 		
