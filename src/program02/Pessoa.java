@@ -11,13 +11,13 @@ public class Pessoa {
 	private double imc;
 	private Data data_nascimento;
 	
-	public Pessoa(String nome, String sobrenome, int idade, double altura, double peso, Data data) {
+	public Pessoa(String nome, String sobrenome, double altura, double peso, Data data) {
 		this.nome = nome;
 		this.sobrenome = sobrenome;
-		this.idade = idade;
 		this.altura = altura;
 		this.peso = peso;
 		data_nascimento = data;
+		idade = calculaIdade();
 	}
 	
 	public String getNome() {
@@ -86,9 +86,23 @@ public class Pessoa {
 	}
 	public int calculaIdade() {
 		Calendar c = Calendar.getInstance();
-		int ano = c.get(Calendar.YEAR);
-		int idade = (int)ano-data_nascimento.getAno();
-		return idade;
+		int anoAtual = c.get(Calendar.YEAR);
+		int mesAtual = c.get(Calendar.MONTH)+1;
+		int diaAtual = c.get(Calendar.DAY_OF_MONTH);
+		int idade =0 ;
+		if(mesAtual<data_nascimento.getMes()) {
+			idade = anoAtual-data_nascimento.getAno()-1;
+			return idade;
+			
+		}
+		else if(mesAtual == data_nascimento.getMes() && diaAtual<data_nascimento.getDia()) {
+			idade = anoAtual-data_nascimento.getAno()-1;
+			return idade;
+		}
+		else {
+			idade = anoAtual-data_nascimento.getAno();
+			return idade;
+		}
 	}
 	
 
